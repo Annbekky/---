@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анна Чурилова | Английский для детей</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #8E2DE2;
+            --secondary-purple: #4A00E0;
+            --accent-pink: #FF00CC; /* Добавили розовый для детской яркости */
+            --accent-yellow: #FFD700;
+            --text-dark: #333;
+            --text-light: #fff;
+            --bg-light: #f9f9fc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+            color: var(--text-light);
+            padding: 80px 20px 120px; /* Увеличил отступ снизу для наложения карточек */
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative circles */
+        header::before, header::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        header::before {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            left: -50px;
+        }
+        header::after {
+            width: 200px;
+            height: 200px;
+            bottom: 50px;
+            right: -50px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.5);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: var(--secondary-purple);
+            padding: 15px 40px;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background-color: #ffe44d;
+        }
+
+        /* --- Age Groups Section --- */
+        .age-groups {
+            padding: 0 20px;
+            max-width: 1100px;
+            margin: -80px auto 0; /* Поднимаем карточки на хедер */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .group-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(74, 0, 224, 0.15);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 6px solid var(--primary-purple);
+        }
+
+        .group-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .group-age {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .group-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* --- Methodology Section --- */
+        .methodology {
+            background-color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .methodology h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-purple);
+            margin-bottom: 40px;
+        }
+
+        .method-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .method-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .method-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- Special Courses Section --- */
+        .special-courses {
+            padding: 80px 20px;
+            background-color: var(--bg-light);
+        }
+
+        .special-courses h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary-purple);
+            margin-bottom: 50px;
+        }
+
+        .courses-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-header {
+            background: var(--primary-purple);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .course-header h3 {
+            font-size: 1.4rem;
+        }
+
+        .course-body {
+            padding: 30px;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background: #f0e6ff;
+            color: var(--primary-purple);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* --- Info Bar --- */
+        .info-bar {
+            background: var(--secondary-purple);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            background: linear-gradient(135deg, #2a0845, #6441A5);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: white;
+            color: var(--secondary-purple);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #1a0529;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .hero-avatar { width: 130px; height: 130px; }
+            .info-bar { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="hero-content">
+            <!-- Замените ссылку ниже на ваше реальное фото -->
+            <img src="https://i.postimg.cc/C1LFKBbK/photo-5233471681320830522-c.jpg" alt="Анна Чурилова" class="hero-avatar">
+            <h1>Анна Чурилова</h1>
+            <p class="subtitle">Английский язык для детей от 3 до 16 лет.<br>Учимся играя, говорим с первого урока!</p>
+            <a href="#contact" class="cta-button">Записаться на пробный урок</a>
+        </div>
+    </header>
+
+    <!-- Age Groups Section -->
+    <section class="age-groups">
+        <div class="group-card">
+            <span class="group-age">3-5 лет</span>
+            <h3 class="group-title">Малыши</h3>
+            <p>Первое погружение в язык через песни, мультики и активные игры. Развитие интереса и слуха.</p>
+        </div>
+        <div class="group-card">
+            <span class="group-age">6-10 лет</span>
+            <h3 class="group-title">Младшие школьники</h3>
+            <p>Базовая грамматика, лексика и чтение. Подготовка к школе и помощь с домашними заданиями.</p>
+        </div>
+        <div class="group-card">
+            <span class="group-age">11-16 лет</span>
+            <h3 class="group-title">Подростки</h3>
+            <p>Разговорный клуб, грамматика для экзаменов, обсуждение трендов. Преодоление языкового барьера.</p>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="methodology">
+        <h2>Мой подход: Обучение через игру</h2>
+        <div class="method-grid">
+            <div class="method-item">
+                <span class="method-icon">🎲</span>
+                <h3>Игровая форма</h3>
+                <p>Никакой скучной зубрежки. Мы учим слова и правила, играя в настольные игры, используя карточки и интерактивные задания.</p>
+            </div>
+            <div class="method-item">
+                <span class="method-icon">💻</span>
+                <h3>Онлайн формат</h3>
+                <p>Удобные занятия из дома. Использую интерактивную доску, чтобы ребенку было интересно смотреть в экран.</p>
+            </div>
+            <div class="method-item">
+                <span class="method-icon">⏱️</span>
+                <h3>Комфортное время</h3>
+                <p>Уроки по 30 минут для малышей (чтобы не уставали) и по 60 минут для школьников.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Courses Section -->
+    <section class="special-courses">
+        <h2>Авторские курсы</h2>
+        <div class="courses-container">
+            <!-- Course 1 -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>Погружение и Игра</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-tag">Возраст: 4-6 лет</span>
+                    <p>Уникальный курс для самых маленьких. Методика полного погружения, которая мотивирует детей сразу начинать говорить на английском, не переводя в уме.</p>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>Мастер Чтения</h3>
+                </div>
+                <div class="course-body">
+                    <span class="course-tag">Возраст: 6-8 лет</span>
+                    <p>Курс по чтению, который вводит все звуки английского языка неспеша и последовательно. Отрабатываем навыки чтения и произношения до автоматизма.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-item">📍 Онлайн (Zoom)</div>
+        <div class="info-item">⏳ Уроки 30 или 60 мин</div>
+        <div class="info-item">🎓 Индивидуальный подход</div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Запишитесь на занятие!</h2>
+        <p>Давайте познакомимся и подберем идеальную программу для вашего ребенка.</p>
+        
+        <div class="contact-links">
+                        <a href="#" class="contact-btn">Написать в Telegram</a>
+						<a href="#" class="contact-btn">Написать в VK</a>
+                    </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Анна Чурилова. Репетитор английского языка.</p>
+    </footer>
+
+</body>
+</html>
